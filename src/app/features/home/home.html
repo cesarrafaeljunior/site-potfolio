@@ -1,13 +1,11 @@
 <main class="home">
   <section class="hero">
-    <video #videoA class="hero__video" [class.hero__video--visible]="activeVideo === 'A'" autoplay muted playsinline
-      preload="auto" aria-hidden="true" (loadedmetadata)="onVideoLoaded(videoA)">
-      <source src="/assets/videos/hero-background.mp4" type="video/mp4" />
-    </video>
+    <img class="hero__background" src="/assets/images/hero-background.gif" alt="" aria-hidden="true" />
 
-    <video #videoB class="hero__video" [class.hero__video--visible]="activeVideo === 'B'" muted playsinline
-      preload="auto" aria-hidden="true">
-      <source src="/assets/videos/hero-background-small.gif" type="video/mp4" />
-    </video>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <!-- Conteúdo do Hero será adicionado aqui -->
+    </div>
   </section>
 </main>
