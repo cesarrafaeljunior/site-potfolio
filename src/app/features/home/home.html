@@ -1,11 +1,79 @@
 <main class="home">
+  <app-header />
   <section class="hero">
+
     <img class="hero__background" src="/assets/images/hero-background.gif" alt="" aria-hidden="true" />
 
     <div class="hero__overlay" aria-hidden="true"></div>
 
+    <div class="hero__tint" aria-hidden="true"></div>
+
+    <div class="hero__glow hero__glow--left" aria-hidden="true"></div>
+
+    <div class="hero__glow hero__glow--right" aria-hidden="true"></div>
+
     <div class="hero__content">
-      <!-- Conteúdo do Hero será adicionado aqui -->
+      <div class="hero__container">
+        <div class="hero__intro">
+
+          <span class="hero__eyebrow" aria-label="Tech Lead • Software Engineer">
+            <span class="hero__eyebrow-text" aria-hidden="true">
+              {{ roleText() }}
+            </span>
+
+            @if (!roleTypingDone()) {
+            <span class="hero__typing-cursor" aria-hidden="true"></span>
+            }
+          </span>
+
+          <h1 class="hero__title">
+            César Rafael<span class="hero__cursor">_</span>
+          </h1>
+
+          <p class="hero__description">
+            Construo e lidero soluções de software orientadas a negócio,
+            com foco em arquitetura, qualidade e evolução sustentável.
+          </p>
+
+          <div class="hero__stack" aria-label="Principais tecnologias">
+            <span>Java</span>
+            <span>Spring Boot</span>
+            <span>Angular</span>
+            <span>PostgreSQL</span>
+          </div>
+
+          <div class="hero__actions">
+            <a class="hero__button hero__button--primary" href="#projects">
+              Conhecer meu trabalho
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a class="hero__button hero__button--secondary" href="#about">
+              Sobre mim
+            </a>
+          </div>
+
+          <div class="hero__socials" aria-label="Redes profissionais">
+            <a href="https://github.com/cesarrafaeljunior" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/cesarrafaeljunior/" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
     </div>
+    <a class="hero__scroll" href="#about" aria-label="Ir para a próxima seção">
+      <span class="hero__scroll-label">
+        Scroll
+      </span>
+
+      <span class="hero__scroll-line" aria-hidden="true"></span>
+    </a>
   </section>
 </main>
