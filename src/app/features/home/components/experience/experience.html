@@ -1,0 +1,92 @@
+<section id="experience" class="experience" aria-labelledby="experience-title">
+  <div class="experience__container">
+    <div class="experience__section-label" aria-label="Seção 02, Experiência">
+      <span>02</span>
+      <span aria-hidden="true"></span>
+      <span>Experiência</span>
+    </div>
+
+    <div class="experience__intro">
+      <p class="experience__eyebrow">// Trajetória profissional</p>
+
+      <h2 id="experience-title" class="experience__title">
+        Da curiosidade à liderança técnica.
+      </h2>
+    </div>
+
+    <div
+      class="experience__timeline"
+      [style.--progress]="progress()"
+      aria-label="Linha do tempo profissional"
+    >
+      <div class="experience__line" aria-hidden="true">
+        <span></span>
+      </div>
+
+      <div class="experience__steps">
+        @for (step of steps; track step.id) {
+          <button
+            type="button"
+            class="experience__step"
+            [class.experience__step--active]="step.id === highlightedExperience()"
+            [class.experience__step--selected]="step.id === selectedExperience()"
+            [attr.aria-current]="step.id === selectedExperience() ? 'step' : null"
+            [attr.aria-controls]="'experience-panel'"
+            (click)="selectExperience(step.id)"
+            (mouseenter)="previewExperience(step.id)"
+            (mouseleave)="clearPreview()"
+            (focus)="previewExperience(step.id)"
+            (blur)="clearPreview()"
+            (keydown.enter)="selectExperience(step.id)"
+            (keydown.space)="selectExperience(step.id); $event.preventDefault()"
+          >
+            <span class="experience__step-marker">{{ step.marker }}</span>
+            <span class="experience__step-dot" aria-hidden="true"></span>
+            <span class="experience__step-title">{{ step.title }}</span>
+            <span class="experience__step-period">{{ step.period }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <article id="experience-panel" class="experience__panel" aria-live="polite">
+      <div class="experience__panel-heading">
+        <p class="experience__panel-label">{{ activeStep().marker }}</p>
+
+        <h3>{{ activeStep().title }}</h3>
+
+        @if (activeStep().company) {
+          <p class="experience__company">{{ activeStep().company }}</p>
+        }
+
+        <p class="experience__period">{{ activeStep().period }}</p>
+      </div>
+
+      <p class="experience__description">
+        {{ activeStep().description }}
+      </p>
+
+      <div class="experience__panel-grid">
+        <div>
+          <h4>Foco</h4>
+
+          <div class="experience__chips">
+            @for (focus of activeStep().focus; track $index) {
+              <span>{{ focus }}</span>
+            }
+          </div>
+        </div>
+
+        <div>
+          <h4>Stack / contexto</h4>
+
+          <div class="experience__chips">
+            @for (item of activeStep().stack; track $index) {
+              <span>{{ item }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
