@@ -1,19 +1,20 @@
 import {
-  ChangeDetectionStrategy,
   Component,
   OnDestroy,
   OnInit,
   signal,
 } from '@angular/core';
 import { Header } from '../../shared/components/header/header';
+import { About } from './components/about/about';
+import { Contact } from './components/contact/contact';
+import { Experience } from './components/experience/experience';
+import { Projects } from './components/projects/projects';
 
 @Component({
   selector: 'app-home',
-  imports: [Header],
+  imports: [Header, About, Experience, Projects, Contact],
   templateUrl: './home.html',
   styleUrl: './home.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true
 })
 export class Home implements OnInit, OnDestroy {
 
@@ -26,7 +27,8 @@ export class Home implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     const reducedMotion =
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reducedMotion) {
       this.roleText.set(this.fullRoleText);
