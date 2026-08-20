@@ -44,6 +44,19 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ng test
 ```
 
+## Contact form
+
+The contact form sends messages through Formspree from the Angular frontend.
+
+Before publishing:
+
+1. Create a form in Formspree.
+2. Copy the endpoint URL.
+3. Replace `FORMSPREE_ENDPOINT` in `src/app/features/home/components/contact/contact.config.ts`.
+4. Replace `CONTACT_EMAIL` in the same file.
+5. In Formspree, configure the allowed domain and destination e-mail.
+6. Keep anti-spam protection enabled in Formspree. The frontend includes a honeypot field, but server-side protection must be configured in Formspree.
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:

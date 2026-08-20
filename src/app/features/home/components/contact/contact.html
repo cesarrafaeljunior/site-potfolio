@@ -1,0 +1,216 @@
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact__container">
+    <div class="contact__section-label" aria-label="Seção 04, Contato">
+      <span>04</span>
+      <span aria-hidden="true"></span>
+      <span>Contato</span>
+    </div>
+
+    <div class="contact__intro">
+      <p class="contact__eyebrow">// Vamos conversar</p>
+
+      <h2 id="contact-title" class="contact__title">
+        Tem algo em mente?
+        <span>Vamos conversar.</span>
+      </h2>
+
+      <p class="contact__description">
+        Estou aberto a conversas sobre desenvolvimento, arquitetura, liderança
+        técnica, projetos e oportunidades profissionais.
+      </p>
+    </div>
+
+    <div class="contact__layout">
+      <aside class="contact__direct" aria-label="Contato direto">
+        <p class="contact__block-label">Contato direto</p>
+
+        <div class="contact__email">
+          <span>E-mail</span>
+          <strong>{{ contactEmail }}</strong>
+
+          <button type="button" (click)="copyEmail()">
+            @if (emailCopied()) {
+              Copiado
+            } @else {
+              Copiar
+            }
+          </button>
+        </div>
+
+        @if (copyFailed()) {
+          <p class="contact__feedback contact__feedback--error">
+            Não foi possível copiar automaticamente.
+          </p>
+        }
+
+        <div class="contact__socials">
+          <a
+            href="https://www.linkedin.com/in/cesarrafaeljunior/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href="https://github.com/cesarrafaeljunior"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
+
+      <form
+        class="contact__form"
+        [formGroup]="contactForm"
+        (ngSubmit)="submit()"
+        novalidate
+      >
+        <p class="contact__block-label">Envie uma mensagem</p>
+
+        <div class="contact__field">
+          <label for="contact-name">Nome *</label>
+          <input
+            id="contact-name"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            placeholder="Seu nome"
+            [attr.aria-invalid]="isInvalid('name')"
+            [attr.aria-describedby]="isInvalid('name') ? 'contact-name-error' : null"
+          />
+
+          @if (isInvalid('name')) {
+            <p id="contact-name-error" class="contact__error">
+              Informe seu nome.
+            </p>
+          }
+        </div>
+
+        <div class="contact__field">
+          <label for="contact-email">E-mail *</label>
+          <input
+            id="contact-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="voce@email.com"
+            [attr.aria-invalid]="isInvalid('email')"
+            [attr.aria-describedby]="isInvalid('email') ? 'contact-email-error' : null"
+          />
+
+          @if (isInvalid('email')) {
+            <p id="contact-email-error" class="contact__error">
+              Informe um e-mail válido.
+            </p>
+          }
+        </div>
+
+        <div class="contact__field">
+          <label for="contact-subject">Assunto</label>
+          <select id="contact-subject" formControlName="subject">
+            <option>Oportunidade profissional</option>
+            <option>Projeto</option>
+            <option>Networking</option>
+            <option>Outro</option>
+          </select>
+        </div>
+
+        <div class="contact__field">
+          <label for="contact-message">Mensagem *</label>
+          <textarea
+            id="contact-message"
+            formControlName="message"
+            placeholder="Escreva sua mensagem"
+            [attr.aria-invalid]="isInvalid('message')"
+            [attr.aria-describedby]="isInvalid('message') ? 'contact-message-error' : null"
+          ></textarea>
+
+          @if (isInvalid('message')) {
+            <p id="contact-message-error" class="contact__error">
+              Escreva uma mensagem com pelo menos 10 caracteres.
+            </p>
+          }
+        </div>
+
+        <div class="contact__honeypot" aria-hidden="true">
+          <label for="contact-gotcha">Não preencha este campo</label>
+          <input
+            id="contact-gotcha"
+            type="text"
+            formControlName="_gotcha"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="contact__submit"
+          [disabled]="submitState() === 'sending'"
+        >
+          @if (submitState() === 'sending') {
+            Enviando...
+          } @else {
+            Enviar mensagem
+            <span aria-hidden="true">→</span>
+          }
+        </button>
+
+        <div class="contact__status" aria-live="polite">
+          @if (submitState() === 'success') {
+            <p class="contact__feedback contact__feedback--success">
+              Mensagem enviada. Obrigado pelo contato.
+            </p>
+          }
+
+          @if (submitState() === 'error') {
+            <p class="contact__feedback contact__feedback--error">
+              Não foi possível enviar a mensagem agora. Você pode entrar em
+              contato diretamente pelo e-mail ou LinkedIn.
+            </p>
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__container">
+    <div>
+      <a class="footer__brand" href="#home" aria-label="Ir para o início">
+        <span>&lt;</span>CR<span>/&gt;</span>
+      </a>
+
+      <p>César Rafael</p>
+      <span>Tech Lead • Software Engineer</span>
+    </div>
+
+    <div class="footer__meta">
+      <nav aria-label="Links do rodapé">
+        <a
+          href="https://github.com/cesarrafaeljunior"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/cesarrafaeljunior/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+      </nav>
+
+      <p>Designed & built by César Rafael. Angular • 2026</p>
+    </div>
+  </div>
+</footer>
