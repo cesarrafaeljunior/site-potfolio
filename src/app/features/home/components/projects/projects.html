@@ -1,0 +1,164 @@
+<section id="projects" class="projects" aria-labelledby="projects-title">
+  <div class="projects__opening">
+    <img
+      class="projects__background"
+      src="/assets/images/projects/projects-background.gif"
+      alt=""
+      aria-hidden="true"
+    />
+
+    <div class="projects__background-overlay" aria-hidden="true"></div>
+    <div class="projects__background-glow" aria-hidden="true"></div>
+
+    <div class="projects__container projects__intro-content">
+      <div class="projects__section-label" aria-label="Seção 03, Projetos">
+        <span>03</span>
+        <span aria-hidden="true"></span>
+        <span>Projetos</span>
+      </div>
+
+      <div class="projects__intro">
+        <p class="projects__eyebrow">// Trabalho, produto & experimentação</p>
+
+        <h2 id="projects-title" class="projects__title">
+          Coisas que construí.
+          <span>Problemas que resolvi.</span>
+          <span>Ideias que explorei.</span>
+        </h2>
+      </div>
+
+      <div class="projects__filters" aria-label="Filtrar projetos">
+        @for (filter of filters; track filter) {
+          <button
+            type="button"
+            class="projects__filter"
+            [class.projects__filter--active]="selectedCategory() === filter"
+            [attr.aria-pressed]="selectedCategory() === filter"
+            (click)="selectCategory(filter)"
+          >
+            <span>{{ filterLabels[filter] }}</span>
+            <span>{{ filterCounts()[filter] }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="projects__library">
+    <div class="projects__container">
+      <div class="projects__featured-label">Em destaque</div>
+
+      <article class="projects__featured">
+        <div
+          class="projects__featured-visual"
+          [class]="'projects__featured-visual projects__featured-visual--' + featuredProject.category"
+          [attr.aria-label]="featuredProject.imageAlt"
+        >
+          @if (featuredProject.image) {
+            <img [src]="featuredProject.image" [alt]="featuredProject.imageAlt" />
+          } @else {
+            <span>{{ featuredProject.title }}</span>
+          }
+        </div>
+
+        <div class="projects__featured-content">
+          <p class="projects__category">
+            {{ categoryLabel(featuredProject.category) }}
+          </p>
+
+          <h3>{{ featuredProject.title }}</h3>
+
+          @if (featuredProject.subtitle) {
+            <p class="projects__subtitle">{{ featuredProject.subtitle }}</p>
+          }
+
+          <p class="projects__description">{{ featuredProject.description }}</p>
+
+          @if (featuredProject.links?.caseStudy) {
+            <a
+              class="projects__cta"
+              [routerLink]="featuredProject.links?.caseStudy"
+              [attr.aria-label]="'Ver estudo de caso de ' + featuredProject.title"
+            >
+              Ver case
+              <span aria-hidden="true">→</span>
+            </a>
+          }
+        </div>
+      </article>
+
+      <div class="projects__grid-heading">
+        <h3>Todos os projetos</h3>
+        <p>{{ filteredProjects().length }} itens</p>
+      </div>
+
+      <div class="projects__grid" aria-live="polite">
+        @for (project of filteredProjects(); track project.id) {
+          <article class="projects__card">
+            <div
+              class="projects__visual"
+              [class]="'projects__visual projects__visual--' + project.category"
+              [attr.aria-label]="project.imageAlt"
+            >
+              @if (project.image) {
+                <img [src]="project.image" [alt]="project.imageAlt" />
+              } @else {
+                <span>{{ project.title }}</span>
+              }
+            </div>
+
+            <div class="projects__card-content">
+              <p class="projects__category">{{ categoryLabel(project.category) }}</p>
+
+              <h3>{{ project.title }}</h3>
+
+              @if (project.subtitle) {
+                <p class="projects__subtitle">{{ project.subtitle }}</p>
+              }
+
+              <p class="projects__card-description">{{ project.description }}</p>
+
+              @if (hasLinks(project)) {
+                <div class="projects__links">
+                  @if (project.links?.caseStudy) {
+                    <a
+                      [routerLink]="project.links?.caseStudy"
+                      [attr.aria-label]="'Ver detalhes de ' + project.title"
+                    >
+                      Ver projeto
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  }
+
+                  @if (project.links?.deploy) {
+                    <a
+                      [href]="project.links?.deploy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [attr.aria-label]="'Abrir deploy de ' + project.title"
+                    >
+                      Abrir projeto
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  }
+
+                  @if (project.links?.github) {
+                    <a
+                      [href]="project.links?.github"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      [attr.aria-label]="'Abrir GitHub de ' + project.title"
+                    >
+                      GitHub
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

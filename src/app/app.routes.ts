@@ -6,4 +6,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/home/home').then((component) => component.Home),
   },
+  {
+    path: 'projects/:slug',
+    loadComponent: () =>
+      import('./features/projects/project-detail/project-detail')
+        .then((component) => component.ProjectDetail),
+  },
 ];
