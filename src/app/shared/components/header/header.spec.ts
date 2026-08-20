@@ -19,4 +19,24 @@ describe('Header', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should hide when scrolling down and show when scrolling up', () => {
+    Object.defineProperty(window, 'scrollY', {
+      configurable: true,
+      value: 120,
+    });
+
+    component.onWindowScroll();
+
+    expect(component.hidden()).toBe(true);
+
+    Object.defineProperty(window, 'scrollY', {
+      configurable: true,
+      value: 80,
+    });
+
+    component.onWindowScroll();
+
+    expect(component.hidden()).toBe(false);
+  });
 });

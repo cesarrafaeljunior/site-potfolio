@@ -1,7 +1,5 @@
 import {
-  ChangeDetectionStrategy,
   Component,
-  HostListener,
   signal,
 } from '@angular/core';
 
@@ -10,16 +8,26 @@ import {
   imports: [],
   templateUrl: './header.html',
   styleUrl: './header.scss',
-  standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(window:scroll)': 'onWindowScroll()',
+  },
 })
 export class Header {
   readonly scrolled = signal(false);
+  readonly hidden = signal(false);
   readonly mobileMenuOpen = signal(false);
 
-  @HostListener('window:scroll')
+  private lastScrollY = 0;
+
   onWindowScroll(): void {
-    this.scrolled.set(window.scrollY > 24);
+    const currentScrollY = window.scrollY;
+    const scrollingDown = currentScrollY > this.lastScrollY;
+
+    this.scrolled.set(currentScrollY > 24);
+    this.hidden.set(
+      scrollingDown && currentScrollY > 96 && !this.mobileMenuOpen(),
+    );
+    this.lastScrollY = Math.max(currentScrollY, 0);
   }
 
   toggleMobileMenu(): void {
