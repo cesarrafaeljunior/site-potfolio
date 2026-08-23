@@ -1,72 +1,105 @@
-# Portfolio
+# César Rafael — Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.4.
+Portfólio profissional desenvolvido para apresentar minha trajetória em desenvolvimento de software, liderança técnica, arquitetura e projetos pessoais.
 
-## Development server
+A aplicação foi construída em **Angular** com foco em performance, organização, responsividade e uma identidade visual própria.
 
-To start a local development server, run:
+## 🌐 Acessar
 
-```bash
-ng serve
-```
+[Ver portfolio](https://site-potfolio.vercel.app/)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Sobre o projeto
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Este projeto representa a evolução do meu portfolio profissional.
 
-```bash
-ng generate component component-name
-```
+Mais do que uma página para listar tecnologias, a proposta é apresentar minha trajetória através de contexto:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- quem sou;
+- como penso engenharia;
+- minha evolução profissional;
+- projetos que desenvolvi;
+- decisões técnicas e arquiteturais;
+- formas de contato.
 
-```bash
-ng generate --help
-```
+O design utiliza uma estética escura com referências sutis a pixel art e desenvolvimento de games, mantendo uma apresentação voltada ao ambiente profissional.
 
-## Building
+---
 
-To build the project run:
+## Tecnologias
 
-```bash
-ng build
-```
+### Frontend
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- Angular 22
+- TypeScript
+- SCSS
+- Angular Signals
+- Standalone Components
+- Angular Router
 
-## Running unit tests
+### Arquitetura e recursos
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Zoneless Change Detection
+- Lazy Loading
+- Componentização por domínio
+- Design Tokens com CSS Custom Properties
+- Layout responsivo
+- Formulário de contato integrado ao Formspree
+- Navegação por âncoras
+- Rotas para estudos de caso de projetos
 
-```bash
-ng test
-```
+---
 
-## Contact form
+## Estrutura do portfolio
 
-The contact form sends messages through Formspree from the Angular frontend.
+A aplicação está dividida nas principais áreas:
 
-Before publishing:
+### Hero
 
-1. Create a form in Formspree.
-2. Copy the endpoint URL.
-3. Replace `FORMSPREE_ENDPOINT` in `src/app/features/home/components/contact/contact.config.ts`.
-4. Replace `CONTACT_EMAIL` in the same file.
-5. In Formspree, configure the allowed domain and destination e-mail.
-6. Keep anti-spam protection enabled in Formspree. The frontend includes a honeypot field, but server-side protection must be configured in Formspree.
+Apresentação inicial com minha posição profissional, stack principal e acesso rápido aos principais canais.
 
-## Running end-to-end tests
+### Sobre
 
-For end-to-end (e2e) testing, run:
+Resumo da minha trajetória e da forma como penso desenvolvimento, arquitetura e liderança técnica.
 
-```bash
-ng e2e
-```
+### Experiência
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Linha do tempo interativa mostrando minha evolução desde os estudos iniciais até a atuação como Tech Lead.
 
-## Additional Resources
+### Projetos
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Biblioteca de projetos dividida entre projetos profissionais, pessoais, acadêmicos e experimentações técnicas.
+
+Alguns projetos possuem páginas próprias preparadas para estudos de caso mais detalhados.
+
+### Contato
+
+Área para contato direto através de email, LinkedIn, GitHub ou formulário integrado.
+
+---
+
+## Arquitetura
+
+O projeto segue uma organização baseada em responsabilidades e funcionalidades.
+
+```text
+src/
+├── app/
+│   ├── features/
+│   │   ├── home/
+│   │   └── projects/
+│   │
+│   ├── shared/
+│   │   └── components/
+│   │
+│   ├── app.config.ts
+│   └── app.routes.ts
+│
+├── styles/
+│   ├── _tokens.scss
+│   ├── _reset.scss
+│   ├── _typography.scss
+│   └── _animations.scss
+│
+└── styles.scss
