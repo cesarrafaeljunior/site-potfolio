@@ -66,8 +66,40 @@ describe('Contact', () => {
     expect(component.contactForm.controls.message.invalid).toBe(true);
   });
 
+  it('should reject emails without a complete domain', () => {
+    component.contactForm.patchValue({
+      name: 'Cesar',
+      email: 'cesar@gmail',
+      message: 'Mensagem valida para contato.',
+    });
+
+    component.submit();
+
+    expect(component.contactForm.controls.email.invalid).toBe(true);
+    expect(contactService.send).not.toHaveBeenCalled();
+  });
+
   it('should send the expected payload', () => {
     fillValidForm();
+
+    component.submit();
+
+    expect(contactService.send).toHaveBeenCalledWith({
+      name: 'Cesar',
+      email: 'cesar@example.com',
+      subject: 'Projeto',
+      message: 'Mensagem valida para contato.',
+    });
+  });
+
+  it('should trim text fields before sending', () => {
+    component.contactForm.patchValue({
+      name: '  Cesar  ',
+      email: '  cesar@example.com  ',
+      subject: 'Projeto',
+      message: '  Mensagem valida para contato.  ',
+      _gotcha: '',
+    });
 
     component.submit();
 

@@ -16,7 +16,13 @@
         <p class="project-detail__subtitle">{{ project.subtitle }}</p>
       }
 
-      <p class="project-detail__description">{{ project.description }}</p>
+      @if (project.description?.length) {
+        <div class="project-detail__description">
+          @for (paragraph of project.description; track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
+      }
 
       <div class="project-detail__chips" aria-label="Tecnologias e contexto">
         @for (technology of project.technologies; track technology) {
@@ -24,17 +30,126 @@
         }
       </div>
 
-      <p class="project-detail__note">
-        Página preparada para receber o estudo de caso completo.
-      </p>
+      @if (
+        project.links?.deploy
+          || showGithubLink(project)
+          || sourceNotice(project)
+      ) {
+        <div class="project-detail__actions">
+          @if (project.links?.deploy) {
+            <a
+              [href]="project.links?.deploy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver aplicação
+              <span aria-hidden="true">↗</span>
+            </a>
+          }
+
+          @if (showGithubLink(project)) {
+            <a
+              [href]="project.links?.github"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+              <span aria-hidden="true">↗</span>
+            </a>
+          }
+
+          @if (sourceNotice(project); as notice) {
+            <span>{{ notice }}</span>
+          }
+        </div>
+      }
     </section>
+
+    @if (project.coverImage) {
+      <figure class="project-detail__cover">
+        <img
+          [src]="project.coverImage"
+          [alt]="project.coverImageAlt ?? project.title"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    }
+
+    @if (detailBlocks().length) {
+      <div class="project-detail__blocks" aria-label="Estudo de caso">
+        @for (block of detailBlocks(); track block.title) {
+          <section class="project-detail__block">
+            <p class="project-detail__block-eyebrow">{{ block.eyebrow }}</p>
+            <h2>{{ block.title }}</h2>
+
+            @if (block.content?.length) {
+              <div class="project-detail__copy">
+                @for (paragraph of block.content; track paragraph) {
+                  <p>{{ paragraph }}</p>
+                }
+              </div>
+            }
+
+            @if (block.items?.length) {
+              <ul class="project-detail__list">
+                @for (item of block.items; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            }
+          </section>
+        }
+      </div>
+    }
+
+    @if (gallery().length) {
+      <section class="project-detail__gallery" aria-labelledby="project-gallery-title">
+        <p class="project-detail__block-eyebrow">// Galeria</p>
+        <h2 id="project-gallery-title">Galeria</h2>
+
+        @if (mainGalleryItem(); as item) {
+          <figure class="project-detail__gallery-main">
+            <img
+              [src]="item.src"
+              [alt]="item.alt"
+              loading="lazy"
+              decoding="async"
+            />
+
+            @if (item.caption) {
+              <figcaption>{{ item.caption }}</figcaption>
+            }
+          </figure>
+        }
+
+        @if (secondaryGalleryItems().length) {
+          <div class="project-detail__gallery-grid">
+            @for (item of secondaryGalleryItems(); track item.src) {
+              <figure>
+                <img
+                  [src]="item.src"
+                  [alt]="item.alt"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                @if (item.caption) {
+                  <figcaption>{{ item.caption }}</figcaption>
+                }
+              </figure>
+            }
+          </div>
+        }
+      </section>
+    }
   } @else {
     <section class="project-detail__hero" aria-labelledby="project-detail-title">
       <p class="project-detail__eyebrow">// Projeto</p>
 
       <h1 id="project-detail-title">Projeto não encontrado.</h1>
 
-      <p class="project-detail__description">
+      <p class="project-detail__empty">
         O estudo de caso solicitado ainda não está disponível.
       </p>
     </section>

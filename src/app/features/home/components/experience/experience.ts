@@ -4,7 +4,6 @@ type ExperienceId = 'studies' | 'internship' | 'junior' | 'tech-lead';
 
 type ExperienceStep = {
   id: ExperienceId;
-  marker: string;
   title: string;
   company?: string;
   period: string;
@@ -22,7 +21,6 @@ export class Experience {
   readonly steps: ExperienceStep[] = [
     {
       id: 'studies',
-      marker: 'Início',
       title: 'Estudos & Projetos',
       period: 'A partir dos 17 anos',
       description:
@@ -32,7 +30,6 @@ export class Experience {
     },
     {
       id: 'internship',
-      marker: 'Dez 2023',
       title: 'Estágio em desenvolvimento',
       company: 'GF Innovation',
       period: 'dez/2023 - jun/2024',
@@ -43,7 +40,6 @@ export class Experience {
     },
     {
       id: 'junior',
-      marker: 'Jun 2024',
       title: 'Desenvolvedor Júnior',
       company: 'GF Innovation',
       period: 'jun/2024 - set/2025',
@@ -54,7 +50,6 @@ export class Experience {
     },
     {
       id: 'tech-lead',
-      marker: 'Hoje',
       title: 'Tech Lead',
       company: 'GF Innovation',
       period: 'set/2025 - atual',
@@ -73,7 +68,7 @@ export class Experience {
   );
 
   readonly activeStep = computed(
-    () => this.steps.find((step) => step.id === this.selectedExperience()) ?? this.steps[3],
+    () => this.steps.find((step) => step.id === this.highlightedExperience()) ?? this.steps[3],
   );
 
   readonly progress = computed(() => {
@@ -81,7 +76,7 @@ export class Experience {
       (step) => step.id === this.highlightedExperience(),
     );
 
-    return `${(activeIndex / (this.steps.length - 1)) * 100}%`;
+    return `${((activeIndex + 0.5) / this.steps.length) * 100}%`;
   });
 
   selectExperience(id: ExperienceId): void {

@@ -33,11 +33,19 @@ describe('Experience', () => {
     component.previewExperience('internship');
 
     expect(component.highlightedExperience()).toBe('internship');
-    expect(component.activeStep().title).toBe('Tech Lead');
+    expect(component.activeStep().title).toBe('Estágio em desenvolvimento');
 
     component.clearPreview();
 
     expect(component.highlightedExperience()).toBe('tech-lead');
     expect(component.activeStep().title).toBe('Tech Lead');
+  });
+
+  it('should fill the timeline through the center of the highlighted step', () => {
+    component.previewExperience('studies');
+    expect(component.progress()).toBe('12.5%');
+
+    component.previewExperience('junior');
+    expect(component.progress()).toBe('62.5%');
   });
 });

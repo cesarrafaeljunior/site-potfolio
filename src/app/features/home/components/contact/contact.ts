@@ -14,6 +14,7 @@ import {
 
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 type ContactControlName = 'name' | 'email' | 'message';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 @Component({
   selector: 'app-contact',
@@ -40,6 +41,7 @@ export class Contact {
     email: ['', [
       Validators.required,
       Validators.email,
+      Validators.pattern(EMAIL_PATTERN),
       Validators.maxLength(160),
     ]],
     subject: ['Oportunidade profissional'],
@@ -72,6 +74,7 @@ export class Contact {
   }
 
   submit(): void {
+    this.normalizeForm();
     this.contactForm.markAllAsTouched();
 
     if (this.contactForm.invalid || this.submitState() === 'sending') {
@@ -124,10 +127,20 @@ export class Contact {
     const value = this.contactForm.getRawValue();
 
     return {
+      name: value.name,
+      email: value.email,
+      subject: value.subject,
+      message: value.message,
+    };
+  }
+
+  private normalizeForm(): void {
+    const value = this.contactForm.getRawValue();
+
+    this.contactForm.patchValue({
       name: value.name.trim(),
       email: value.email.trim(),
-      subject: value.subject,
       message: value.message.trim(),
-    };
+    });
   }
 }

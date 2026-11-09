@@ -1,13 +1,17 @@
-import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import {
-  FEATURED_PROJECT,
   PROJECT_CATEGORY_LABELS,
   PROJECT_FILTER_LABELS,
-  PROJECTS,
   Project,
   ProjectCategory,
   ProjectFilter,
+  ProjectSourceVisibility,
+} from '../../../projects/types/typesProject';
+
+import {
+  FEATURED_PROJECT,
+  PROJECTS,
 } from '../../../projects/data/projects.data';
 
 @Component({
@@ -17,13 +21,9 @@ import {
   styleUrls: ['./projects-opening.scss', './projects.scss'],
 })
 export class Projects {
-  readonly filters: ProjectFilter[] = [
-    'all',
-    'professional',
-    'personal',
-    'academic',
-    'lab',
-  ];
+  private readonly router = inject(Router);
+
+  readonly filters: ProjectFilter[] = ['all', 'professional', 'personal', 'academic', 'lab'];
 
   readonly filterLabels = PROJECT_FILTER_LABELS;
   readonly categoryLabels = PROJECT_CATEGORY_LABELS;
@@ -57,6 +57,23 @@ export class Projects {
     return counts;
   });
 
+  openProject(project: Project, event: MouseEvent): void {
+    if (event.target instanceof Element && event.target.closest('a, button')) {
+      return;
+    }
+
+    const route = this.detailRoute(project);
+
+    if (route) {
+      void this.router.navigate(route);
+      return;
+    }
+
+    if (project.links?.caseStudy) {
+      void this.router.navigateByUrl(project.links.caseStudy);
+    }
+  }
+
   selectCategory(category: ProjectFilter): void {
     this.selectedCategory.set(category);
   }
@@ -67,9 +84,32 @@ export class Projects {
 
   hasLinks(project: Project): boolean {
     return Boolean(
-      project.links?.caseStudy
-        || project.links?.deploy
-        || project.links?.github,
+      this.detailRoute(project) ||
+      project.links?.caseStudy ||
+      project.links?.deploy ||
+      this.showGithubLink(project),
     );
+  }
+
+  detailRoute(project: Project): readonly ['/projects', string] | null {
+    return project.detailPage ? ['/projects', project.slug] : null;
+  }
+
+  showGithubLink(project: Project): boolean {
+    return project.sourceVisibility === 'public' && Boolean(project.links?.github);
+  }
+
+  sourceNotice(project: Project): string | null {
+    const fallbackLabels: Partial<Record<ProjectSourceVisibility, string>> = {
+      private: 'Código-fonte privado',
+      organization: 'Código-fonte da organização',
+      'not-public': 'Código-fonte não público',
+    };
+
+    if (!project.sourceVisibility || project.sourceVisibility === 'public') {
+      return null;
+    }
+
+    return project.sourceLabel ?? fallbackLabels[project.sourceVisibility] ?? null;
   }
 }
